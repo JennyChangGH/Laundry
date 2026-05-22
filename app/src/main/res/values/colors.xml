@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ===== BLUE PALETTE ===== -->
+    <color name="laundry_blue_dark">#0D47A1</color>
+    <color name="laundry_blue">#1565C0</color>
+    <color name="laundry_blue_mid">#1976D2</color>
+    <color name="laundry_blue_light">#42A5F5</color>
+    <color name="laundry_blue_soft">#E3F2FD</color>
+
+    <!-- ===== YELLOW PALETTE ===== -->
+    <color name="laundry_yellow">#FFD600</color>
+    <color name="laundry_yellow_mid">#FFCA28</color>
+    <color name="laundry_yellow_soft">#FFF8E1</color>
+    <color name="laundry_yellow_dark">#F57F17</color>
+
+    <!-- ===== TOOLBAR ===== -->
+    <color name="laundry_toolbar_subtitle">#B3D9FF</color>
+
+    <!-- ===== NEUTRAL ===== -->
+    <color name="white">#FFFFFF</color>
+    <color name="bg_soft">#F8FAFF</color>
+    <color name="text_primary">#1A237E</color>
+    <color name="text_secondary">#78909C</color>
+
+    <!-- ===== STATUS ===== -->
+    <color name="status_done">#2E7D32</color>
+    <color name="status_done_bg">#E8F5E9</color>
+    <color name="status_pickup">#F57F17</color>
+    <color name="status_pickup_bg">#FFF8E1</color>
+</resources>

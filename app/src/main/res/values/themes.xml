@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.LaundryNow" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <!-- Primary colors -->
+        <item name="colorPrimary">@color/laundry_blue</item>
+        <item name="colorPrimaryDark">@color/laundry_blue_dark</item>
+        <item name="colorSecondary">@color/laundry_yellow</item>
+
+        <!-- Status bar -->
+        <item name="android:statusBarColor">@color/laundry_blue_dark</item>
+        <item name="android:windowLightStatusBar">false</item>
+
+        <!-- Solusi Layar Hitam: Background jendela harus cerah -->
+        <item name="android:windowBackground">@color/bg_soft</item>
+        <item name="android:colorBackground">@color/bg_soft</item>
+        <item name="colorSurface">@color/white</item>
+    </style>
+
+    <style name="TextAppearance.LaundryNow.ToolbarTitle" parent="TextAppearance.MaterialComponents.Headline6">
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/white</item>
+    </style>
+
+    <style name="CircleAppearance" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <style name="RoundedAppearance" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">16dp</item>
+    </style>
+</resources>

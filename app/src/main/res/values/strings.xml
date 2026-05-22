@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">LaundryNow</string>
+    <string name="app_tagline">Cuci bersih, pickup di rumah!</string>
+    <string name="select_customer">Pilih Pelanggan</string>
+    <string name="weight_kg">Berat (kg)</string>
+    <string name="price_per_kg">Harga per kg</string>
+    <string name="default_price">8000</string>
+    <string name="total_price_default">Total Harga: Rp 0</string>
+    <string name="save_transaction">Simpan Transaksi</string>
+</resources>

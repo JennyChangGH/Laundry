@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/loginFragment">
+
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.example.laundry.ui.LoginFragment"
+        android:label="Login"
+        tools:layout="@layout/fragment_login">
+        <action
+            android:id="@+id/action_loginFragment_to_homeFragment"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_loginFragment_to_registerFragment"
+            app:destination="@id/registerFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/registerFragment"
+        android:name="com.example.laundry.ui.RegisterFragment"
+        android:label="Daftar Akun"
+        tools:layout="@layout/fragment_register" />
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.example.laundry.ui.HomeFragment"
+        android:label="LaundryNow"
+        tools:layout="@layout/fragment_home">
+        <action
+            android:id="@+id/action_homeFragment_to_orderFormFragment"
+            app:destination="@id/orderFormFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_customerListFragment"
+            app:destination="@id/customerListFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_orderDetailFragment"
+            app:destination="@id/orderDetailFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_profileFragment"
+            app:destination="@id/profileFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/orderListFragment"
+        android:name="com.example.laundry.ui.OrderListFragment"
+        android:label="Pesanan"
+        tools:layout="@layout/fragment_customer_list" />
+
+    <fragment
+        android:id="@+id/customerListFragment"
+        android:name="com.example.laundry.ui.CustomerListFragment"
+        android:label="Daftar Pelanggan"
+        tools:layout="@layout/fragment_customer_list">
+        <action
+            android:id="@+id/action_customerListFragment_to_customerFormFragment"
+            app:destination="@id/customerFormFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/customerFormFragment"
+        android:name="com.example.laundry.ui.CustomerFormFragment"
+        android:label="Form Pelanggan"
+        tools:layout="@layout/fragment_customer_form" />
+
+    <fragment
+        android:id="@+id/orderFormFragment"
+        android:name="com.example.laundry.ui.OrderFormFragment"
+        android:label="Form Pesanan"
+        tools:layout="@layout/fragment_order_form" />
+
+    <fragment
+        android:id="@+id/orderDetailFragment"
+        android:name="com.example.laundry.ui.OrderDetailFragment"
+        android:label="Detail Pesanan"
+        tools:layout="@layout/fragment_order_detail" />
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.example.laundry.ui.ProfileFragment"
+        android:label="Profil"
+        tools:layout="@layout/fragment_profile" />
+
+</navigation>

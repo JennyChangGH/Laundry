@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/homeFragment"
+        android:icon="@android:drawable/ic_menu_today"
+        android:title="Beranda" />
+    <item
+        android:id="@+id/orderListFragment"
+        android:icon="@android:drawable/ic_menu_agenda"
+        android:title="Pesanan" />
+    <item
+        android:id="@+id/customerListFragment"
+        android:icon="@android:drawable/ic_menu_myplaces"
+        android:title="Pelanggan" />
+    <item
+        android:id="@+id/profileFragment"
+        android:icon="@android:drawable/ic_menu_directions"
+        android:title="Peta" />
+</menu>
