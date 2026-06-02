@@ -5,14 +5,18 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import coil.load
 import com.example.laundry.data.model.LaundryTransaction
 import com.example.laundry.databinding.ItemActiveOrderBinding
 import java.text.NumberFormat
 import java.text.SimpleDateFormat
 import java.util.*
+import android.util.Base64
 
 class TransactionAdapter(
-    private val onItemClick: (LaundryTransaction) -> Unit
+    private val onItemClick: (LaundryTransaction) -> Unit,
+    private val onEditClick: (LaundryTransaction) -> Unit,
+    private val onDeleteClick: (LaundryTransaction) -> Unit
 ) : ListAdapter<LaundryTransaction, TransactionAdapter.TransactionViewHolder>(DiffCallback) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): TransactionViewHolder {
@@ -28,21 +32,24 @@ class TransactionAdapter(
     override fun onBindViewHolder(holder: TransactionViewHolder, position: Int) {
         val current = getItem(position)
         holder.itemView.setOnClickListener { onItemClick(current) }
-        holder.bind(current)
+        holder.bind(current, onEditClick, onDeleteClick)
     }
 
     class TransactionViewHolder(private val binding: ItemActiveOrderBinding) :
         RecyclerView.ViewHolder(binding.root) {
 
-        fun bind(transaction: LaundryTransaction) {
+        fun bind(
+            transaction: LaundryTransaction,
+            onEdit: (LaundryTransaction) -> Unit,
+            onDelete: (LaundryTransaction) -> Unit
+        ) {
             val formatter = NumberFormat.getInstance(Locale("id", "ID"))
             val timeFormatter = SimpleDateFormat("HH:mm", Locale("id", "ID"))
             val dateFormatter = SimpleDateFormat("dd MMM", Locale("id", "ID"))
             
-            binding.tvOrderId.text = "#LN-${transaction.id}"
+            binding.tvOrderId.text = "#LN-${transaction.id.takeLast(5)}"
             binding.tvCustomerName.text = transaction.customerName
             
-            // Logika penentuan satuan (Kg atau Pcs)
             val unit = if (transaction.serviceType.lowercase().contains("pcs")) "Pcs" else "Kg"
             val serviceNameOnly = transaction.serviceType.split(" (")[0]
             binding.tvOrderService.text = "$serviceNameOnly · ${transaction.weight} $unit"
@@ -50,13 +57,23 @@ class TransactionAdapter(
             binding.tvStatusBadge.text = transaction.status
             binding.tvOrderPrice.text = formatter.format(transaction.totalPrice.toInt())
             
-            // Format waktu: Tanggal dan Jam
             val date = Date(transaction.orderDate)
             binding.tvOrderTime.text = "${dateFormatter.format(date)}, ${timeFormatter.format(date)}"
+
+            // Tampilkan foto jika ada (dari Base64) ke ikon bulat di samping
+            if (transaction.imageUrl.isNotEmpty()) {
+                try {
+                    val imageBytes = Base64.decode(transaction.imageUrl, Base64.DEFAULT)
+                    binding.ivOrderIcon.load(imageBytes)
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                }
+            } else {
+                binding.ivOrderIcon.setImageResource(com.example.laundry.R.drawable.ic_bubbles)
+            }
             
-            // Tombol aksi
-            binding.btnEdit.setOnClickListener { /* Fitur Edit */ }
-            binding.btnDelete.setOnClickListener { /* Fitur Delete */ }
+            binding.btnEdit.setOnClickListener { onEdit(transaction) }
+            binding.btnDelete.setOnClickListener { onDelete(transaction) }
         }
     }
 

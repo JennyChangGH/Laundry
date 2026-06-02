@@ -4,13 +4,10 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.map
-import androidx.lifecycle.viewModelScope
-import com.example.laundry.data.local.LaundryDatabase
 import com.example.laundry.data.model.Customer
 import com.example.laundry.data.model.LaundryTransaction
 import com.example.laundry.data.remote.FirestoreService
 import com.example.laundry.data.repository.LaundryRepository
-import kotlinx.coroutines.launch
 import java.util.Calendar
 
 class LaundryViewModel(application: Application) : AndroidViewModel(application) {
@@ -20,12 +17,7 @@ class LaundryViewModel(application: Application) : AndroidViewModel(application)
     val todayTransactionsCount: LiveData<Int>
 
     init {
-        val database = LaundryDatabase.getDatabase(application)
-        repository = LaundryRepository(
-            database.customerDao(),
-            database.transactionDao(),
-            FirestoreService()
-        )
+        repository = LaundryRepository(FirestoreService())
         
         allCustomers = repository.allCustomers
         allTransactions = repository.allTransactions
@@ -43,12 +35,12 @@ class LaundryViewModel(application: Application) : AndroidViewModel(application)
     }
 
     // Customer CRUD
-    fun insertCustomer(customer: Customer) = viewModelScope.launch { repository.insertCustomer(customer) }
-    fun updateCustomer(customer: Customer) = viewModelScope.launch { repository.updateCustomer(customer) }
-    fun deleteCustomer(customer: Customer) = viewModelScope.launch { repository.deleteCustomer(customer) }
+    fun insertCustomer(customer: Customer) = repository.insertCustomer(customer)
+    fun updateCustomer(customer: Customer) = repository.updateCustomer(customer)
+    fun deleteCustomer(customer: Customer) = repository.deleteCustomer(customer)
 
     // Transaction CRUD
-    fun insertTransaction(transaction: LaundryTransaction) = viewModelScope.launch { repository.insertTransaction(transaction) }
-    fun updateTransaction(transaction: LaundryTransaction) = viewModelScope.launch { repository.updateTransaction(transaction) }
-    fun deleteTransaction(transaction: LaundryTransaction) = viewModelScope.launch { repository.deleteTransaction(transaction) }
+    fun insertTransaction(transaction: LaundryTransaction) = repository.insertTransaction(transaction)
+    fun updateTransaction(transaction: LaundryTransaction) = repository.updateTransaction(transaction)
+    fun deleteTransaction(transaction: LaundryTransaction) = repository.deleteTransaction(transaction.id)
 }

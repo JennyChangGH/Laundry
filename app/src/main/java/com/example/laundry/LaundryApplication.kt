@@ -6,7 +6,6 @@ import com.google.firebase.FirebaseApp
 class LaundryApplication : Application() {
     override fun onCreate() {
         super.onCreate()
-        // Inisialisasi Firebase secara standar
-        FirebaseApp.initializeApp(this)
+        // Firebase akan diinisialisasi secara otomatis oleh plugin google-services
     }
 }

@@ -1,5 +1,7 @@
 package com.example.laundry.data.local.dao
 
+// Dao dinonaktifkan karena beralih ke Firebase
+/*
 import androidx.lifecycle.LiveData
 import androidx.room.*
 import com.example.laundry.data.model.Customer
@@ -18,3 +20,4 @@ interface CustomerDao {
     @Delete
     suspend fun delete(customer: Customer)
 }
+*/

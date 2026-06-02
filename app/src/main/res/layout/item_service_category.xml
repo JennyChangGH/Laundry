@@ -19,7 +19,8 @@
             android:layout_width="40dp"
             android:layout_height="40dp"
             android:layout_gravity="center"
-            android:src="@drawable/ic_bubbles" /> <!-- Ganti dengan icon yang sesuai -->
+            android:src="@drawable/ic_bubbles"
+            app:tint="@color/laundry_blue" /> <!-- Ganti dengan icon yang sesuai -->
 
     </androidx.cardview.widget.CardView>
 

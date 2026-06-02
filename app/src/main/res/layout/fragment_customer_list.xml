@@ -52,9 +52,12 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"
-        android:layout_margin="16dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginBottom="115dp"
         android:src="@android:drawable/ic_input_add"
         app:backgroundTint="@color/laundry_yellow"
-        app:tint="@color/laundry_blue_dark" />
+        app:tint="@color/laundry_blue"
+        app:fabSize="normal"
+        app:elevation="8dp" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

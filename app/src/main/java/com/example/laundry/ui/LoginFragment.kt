@@ -52,10 +52,6 @@ class LoginFragment : Fragment() {
                 }
             }
         }
-
-        binding.btnGoToRegister.setOnClickListener {
-            findNavController().navigate(R.id.action_loginFragment_to_registerFragment)
-        }
     }
 
     override fun onDestroyView() {

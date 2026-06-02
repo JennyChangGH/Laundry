@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ===== DARK THEME BLUE PALETTE ===== -->
+    <color name="laundry_blue_dark">#1A237E</color>
+    <color name="laundry_blue">#64B5F6</color>
+    <color name="laundry_blue_mid">#42A5F5</color>
+    <color name="laundry_blue_light">#BBDEFB</color>
+    <color name="laundry_blue_soft">#2C2C2C</color>
+
+    <!-- ===== YELLOW aksen tetap cerah tapi lembut ===== -->
+    <color name="laundry_yellow">#FFCA28</color>
+    <color name="laundry_yellow_dark">#FFA000</color>
+
+    <!-- ===== NEUTRAL (SANGAT PENTING) ===== -->
+    <color name="white">#1E1E1E</color> <!-- Warna permukaan kartu/permukaan utama -->
+    <color name="bg_soft">#121212</color> <!-- Warna latar belakang layar -->
+    <color name="text_primary">#E0E0E0</color> <!-- Putih agak abu-abu agar tidak silau -->
+    <color name="text_secondary">#9E9E9E</color> <!-- Abu-abu untuk teks keterangan -->
+
+    <color name="laundry_toolbar_subtitle">#90A4AE</color>
+</resources>

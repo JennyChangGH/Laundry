@@ -1,20 +1,23 @@
 package com.example.laundry.data.model
 
-import androidx.room.Entity
-import androidx.room.PrimaryKey
+import android.os.Parcelable
+import com.google.firebase.firestore.DocumentId
+import kotlinx.parcelize.Parcelize
 
-@Entity(tableName = "transactions")
+@Parcelize
 data class LaundryTransaction(
-    @PrimaryKey(autoGenerate = true) val id: Int = 0,
+    @DocumentId val id: String = "",
     val customerName: String = "",
+    val customerPhone: String = "",
     val serviceType: String = "",
     val weight: Double = 0.0,
     val totalPrice: Double = 0.0,
     val status: String = STATUS_NEW,
     val pickupAddress: String = "",
     val notes: String = "",
+    val imageUrl: String = "",
     val orderDate: Long = System.currentTimeMillis()
-) {
+) : Parcelable {
     companion object {
         const val STATUS_NEW = "Baru"
         const val STATUS_PROCESSING = "Diproses"

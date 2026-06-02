@@ -1,5 +1,7 @@
 package com.example.laundry.data.local.dao
 
+// Dao dinonaktifkan karena beralih ke Firebase
+/*
 import androidx.lifecycle.LiveData
 import androidx.room.*
 import com.example.laundry.data.model.LaundryTransaction
@@ -21,3 +23,4 @@ interface TransactionDao {
     @Query("SELECT * FROM transactions WHERE id = :id")
     suspend fun getTransactionById(id: Int): LaundryTransaction?
 }
+*/

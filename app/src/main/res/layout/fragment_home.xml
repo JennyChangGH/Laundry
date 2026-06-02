@@ -71,19 +71,9 @@
                     app:layout_constraintTop_toTopOf="@id/ivLogo">
 
                     <ImageButton
-                        android:id="@+id/btnNotification"
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:background="@drawable/bg_status_badge"
-                        android:backgroundTint="#22FFFFFF"
-                        android:src="@android:drawable/ic_popup_reminder"
-                        app:tint="@color/white" />
-
-                    <ImageButton
                         android:id="@+id/btnDarkMode"
                         android:layout_width="40dp"
                         android:layout_height="40dp"
-                        android:layout_marginStart="12dp"
                         android:background="@drawable/bg_status_badge"
                         android:backgroundTint="#22FFFFFF"
                         android:src="@android:drawable/ic_menu_month"
@@ -130,18 +120,64 @@
                 </androidx.constraintlayout.widget.ConstraintLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Stats -->
+            <!-- Stats Dashboard (Updated for Income) -->
             <LinearLayout
                 android:id="@+id/rowStats"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="20dp"
                 android:layout_marginTop="20dp"
-                android:orientation="horizontal"
+                android:orientation="vertical"
                 app:layout_constraintTop_toBottomOf="@id/cardWelcome">
-                <include android:id="@+id/statProses" layout="@layout/item_stat_card" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_margin="4dp"/>
-                <include android:id="@+id/statSelesai" layout="@layout/item_stat_card" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_margin="4dp"/>
-                <include android:id="@+id/statRating" layout="@layout/item_stat_card" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_margin="4dp"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <include android:id="@+id/statProses" layout="@layout/item_stat_card" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_margin="4dp"/>
+                    <include android:id="@+id/statSelesai" layout="@layout/item_stat_card" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_margin="4dp"/>
+                </LinearLayout>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="4dp"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="2dp">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:padding="16dp"
+                        android:gravity="center_vertical">
+                        <ImageView
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:src="@android:drawable/ic_menu_myplaces"
+                            app:tint="@color/laundry_yellow_dark" />
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="16dp"
+                            android:orientation="vertical">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Pendapatan Hari Ini"
+                                android:textSize="12sp"
+                                android:textColor="@color/text_secondary" />
+                            <TextView
+                                android:id="@+id/tvIncomeToday"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Rp 0"
+                                android:textSize="18sp"
+                                android:textStyle="bold"
+                                android:textColor="@color/laundry_blue" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
             </LinearLayout>
 
             <!-- Layanan -->
@@ -171,10 +207,12 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal">
-                    <include layout="@layout/item_service_category" android:id="@+id/menuCuci" />
-                    <include layout="@layout/item_service_category" android:id="@+id/menuKering" />
+                    <include layout="@layout/item_service_category" android:id="@+id/menuCuciKering" />
                     <include layout="@layout/item_service_category" android:id="@+id/menuSetrika" />
-                    <include layout="@layout/item_service_category" android:id="@+id/menuExpress" />
+                    <include layout="@layout/item_service_category" android:id="@+id/menuCuciSetrika" />
+                    <include layout="@layout/item_service_category" android:id="@+id/menuBedCover" />
+                    <include layout="@layout/item_service_category" android:id="@+id/menuSelimut" />
+                    <include layout="@layout/item_service_category" android:id="@+id/menuSprei" />
                 </LinearLayout>
             </HorizontalScrollView>
 
@@ -194,11 +232,14 @@
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvActiveOrders"
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:clipToPadding="false"
                 android:paddingHorizontal="20dp"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/labelPesanan"
                 tools:listitem="@layout/item_active_order" />
 
@@ -211,12 +252,12 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"
-        android:layout_marginEnd="32dp"
+        android:layout_marginEnd="24dp"
         android:layout_marginBottom="115dp"
         android:src="@android:drawable/ic_input_add"
-        app:backgroundTint="@color/white"
+        app:backgroundTint="@color/laundry_yellow"
         app:tint="@color/laundry_blue"
-        app:fabSize="mini"
+        app:fabSize="normal"
         app:elevation="8dp" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

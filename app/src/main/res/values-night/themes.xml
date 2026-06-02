@@ -1,11 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Samakan dengan tema Light agar tidak hitam saat HP dalam mode malam -->
-    <style name="Theme.LaundryNow" parent="Theme.MaterialComponents.Light.NoActionBar">
+    <style name="Theme.LaundryNow" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- Primary colors -->
         <item name="colorPrimary">@color/laundry_blue</item>
         <item name="colorPrimaryDark">@color/laundry_blue_dark</item>
-        <item name="android:statusBarColor">@color/laundry_blue_dark</item>
+        <item name="colorSecondary">@color/laundry_yellow</item>
+
+        <!-- Status bar -->
+        <item name="android:statusBarColor">#000000</item>
+        <item name="android:windowLightStatusBar">false</item>
+
+        <!-- Background -->
         <item name="android:windowBackground">@color/bg_soft</item>
-        <item name="android:colorBackground">@color/bg_soft</item>
+        <item name="colorSurface">@color/white</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
     </style>
 </resources>

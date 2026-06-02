@@ -68,6 +68,7 @@
                     android:focusable="true">
 
                     <LinearLayout
+                        android:id="@+id/layoutPhotoPlaceholder"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_gravity="center"
@@ -86,6 +87,13 @@
                             android:textSize="12sp"
                             android:layout_marginTop="4dp"/>
                     </LinearLayout>
+
+                    <ImageView
+                        android:id="@+id/ivSelectedPhoto"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:scaleType="centerCrop"
+                        android:visibility="gone" />
                 </com.google.android.material.card.MaterialCardView>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -124,19 +132,19 @@
                         android:textColor="@color/laundry_blue_dark"/>
                 </LinearLayout>
 
-                <!-- Nama Pelanggan -->
+                <!-- Nama Pelanggan (Dropdown dari Firebase) -->
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/tilCustomerName"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="12dp"
-                    android:hint="Nama Pelanggan">
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/etCustomerName"
+                    android:hint="Pilih Pelanggan">
+                    <AutoCompleteTextView
+                        android:id="@+id/actvCustomerName"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:inputType="textPersonName" />
+                        android:inputType="none" />
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <!-- Jenis Layanan -->
@@ -215,18 +223,37 @@
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <!-- Alamat -->
-                <com.google.android.material.textfield.TextInputLayout
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="12dp"
-                    android:hint="Alamat Lengkap">
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/etAddress"
-                        android:layout_width="match_parent"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="12dp">
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
                         android:layout_height="wrap_content"
-                        android:inputType="textPostalAddress" />
-                </com.google.android.material.textfield.TextInputLayout>
+                        android:hint="Alamat Lengkap"
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etAddress"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="textPostalAddress" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <ImageButton
+                        android:id="@+id/btnPickLocation"
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:layout_marginStart="8dp"
+                        android:src="@android:drawable/ic_dialog_map"
+                        android:background="@drawable/bg_status_badge"
+                        android:backgroundTint="@color/laundry_blue_soft"
+                        app:tint="@color/laundry_blue"
+                        android:contentDescription="Pilih Lokasi" />
+                </LinearLayout>
 
                 <!-- Catatan -->
                 <com.google.android.material.textfield.TextInputLayout

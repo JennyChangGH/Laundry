@@ -128,22 +128,11 @@
             app:layout_constraintEnd_toEndOf="parent">
 
             <ImageButton
-                android:id="@+id/btnInstagram"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:background="@drawable/bg_status_badge"
-                android:backgroundTint="#F8F9FF"
-                android:padding="8dp"
-                android:src="@drawable/ic_instagram"
-                app:tint="@color/laundry_blue" />
-
-            <ImageButton
                 android:id="@+id/btnEdit"
                 android:layout_width="36dp"
                 android:layout_height="36dp"
-                android:layout_marginStart="8dp"
                 android:background="@drawable/bg_status_badge"
-                android:backgroundTint="#F8F9FF"
+                android:backgroundTint="@color/laundry_blue_soft"
                 android:padding="8dp"
                 android:src="@drawable/ic_edit"
                 app:tint="@color/laundry_blue" />
@@ -154,7 +143,7 @@
                 android:layout_height="36dp"
                 android:layout_marginStart="8dp"
                 android:background="@drawable/bg_status_badge"
-                android:backgroundTint="#FFF5F5"
+                android:backgroundTint="@color/laundry_blue_soft"
                 android:padding="8dp"
                 android:src="@drawable/ic_delete"
                 app:tint="#FF5252" />

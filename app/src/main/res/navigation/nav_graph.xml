@@ -49,7 +49,14 @@
         android:id="@+id/orderListFragment"
         android:name="com.example.laundry.ui.OrderListFragment"
         android:label="Pesanan"
-        tools:layout="@layout/fragment_customer_list" />
+        tools:layout="@layout/fragment_order_list">
+        <action
+            android:id="@+id/action_orderListFragment_to_orderFormFragment"
+            app:destination="@id/orderFormFragment" />
+        <action
+            android:id="@+id/action_orderListFragment_to_orderDetailFragment"
+            app:destination="@id/orderDetailFragment" />
+    </fragment>
 
     <fragment
         android:id="@+id/customerListFragment"
@@ -65,13 +72,30 @@
         android:id="@+id/customerFormFragment"
         android:name="com.example.laundry.ui.CustomerFormFragment"
         android:label="Form Pelanggan"
-        tools:layout="@layout/fragment_customer_form" />
+        tools:layout="@layout/fragment_customer_form">
+        <argument
+            android:name="customer"
+            app:argType="com.example.laundry.data.model.Customer"
+            app:nullable="true"
+            android:defaultValue="@null" />
+    </fragment>
 
     <fragment
         android:id="@+id/orderFormFragment"
         android:name="com.example.laundry.ui.OrderFormFragment"
         android:label="Form Pesanan"
-        tools:layout="@layout/fragment_order_form" />
+        tools:layout="@layout/fragment_order_form">
+        <argument
+            android:name="transaction"
+            app:argType="com.example.laundry.data.model.LaundryTransaction"
+            app:nullable="true"
+            android:defaultValue="@null" />
+        <argument
+            android:name="selectedService"
+            app:argType="string"
+            app:nullable="true"
+            android:defaultValue="@null" />
+    </fragment>
 
     <fragment
         android:id="@+id/orderDetailFragment"
@@ -82,7 +106,7 @@
     <fragment
         android:id="@+id/profileFragment"
         android:name="com.example.laundry.ui.ProfileFragment"
-        android:label="Profil"
+        android:label="Akun"
         tools:layout="@layout/fragment_profile" />
 
 </navigation>

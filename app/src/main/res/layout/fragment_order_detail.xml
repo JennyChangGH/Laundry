@@ -29,6 +29,61 @@
 
         </com.google.android.material.card.MaterialCardView>
 
+        <!-- Visual Status Tracker -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="2dp">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Progress Pengerjaan"
+                    android:textStyle="bold"
+                    android:textColor="@color/laundry_blue_dark"
+                    android:layout_marginBottom="16dp"/>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center">
+
+                    <!-- Step 1 -->
+                    <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:layout_height="wrap_content">
+                        <View android:id="@+id/stepBaru" android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/circle_indicator_blue"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Baru" android:textSize="10sp" android:layout_marginTop="4dp"/>
+                    </LinearLayout>
+                    <View android:layout_width="20dp" android:layout_height="2dp" android:background="@color/laundry_blue_soft" android:layout_marginBottom="15dp"/>
+
+                    <!-- Step 2 -->
+                    <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:layout_height="wrap_content">
+                        <View android:id="@+id/stepProses" android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/circle_indicator_gray"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Proses" android:textSize="10sp" android:layout_marginTop="4dp"/>
+                    </LinearLayout>
+                    <View android:layout_width="20dp" android:layout_height="2dp" android:background="@color/laundry_blue_soft" android:layout_marginBottom="15dp"/>
+
+                    <!-- Step 3 -->
+                    <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:layout_height="wrap_content">
+                        <View android:id="@+id/stepSiap" android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/circle_indicator_gray"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Siap" android:textSize="10sp" android:layout_marginTop="4dp"/>
+                    </LinearLayout>
+                    <View android:layout_width="20dp" android:layout_height="2dp" android:background="@color/laundry_blue_soft" android:layout_marginBottom="15dp"/>
+
+                    <!-- Step 4 -->
+                    <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:layout_height="wrap_content">
+                        <View android:id="@+id/stepSelesai" android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/circle_indicator_gray"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Selesai" android:textSize="10sp" android:layout_marginTop="4dp"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
         <!-- Info Card -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
@@ -69,7 +124,10 @@
                         android:text="Proses"
                         android:textColor="@color/laundry_blue"
                         android:textStyle="bold"
-                        android:textSize="12sp" />
+                        android:textSize="12sp"
+                        android:foreground="?attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true" />
 
                 </LinearLayout>
 
@@ -223,18 +281,18 @@
                 android:layout_height="52dp"
                 android:layout_marginEnd="8dp"
                 android:backgroundTint="@color/laundry_blue"
-                android:text="🗺 Buka Maps"
+                android:text="🗺 Maps"
                 android:textSize="13sp"
                 app:cornerRadius="16dp" />
 
             <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnInstagram"
+                android:id="@+id/btnWhatsApp"
                 android:layout_width="0dp"
                 android:layout_weight="1"
                 android:layout_height="52dp"
-                android:backgroundTint="@color/laundry_yellow"
-                android:textColor="@color/laundry_blue_dark"
-                android:text="📸 Instagram"
+                android:backgroundTint="#25D366"
+                android:textColor="@color/white"
+                android:text="💬 WhatsApp"
                 android:textSize="13sp"
                 app:cornerRadius="16dp" />
 
@@ -244,9 +302,20 @@
             android:id="@+id/btnBack"
             android:layout_width="match_parent"
             android:layout_height="48dp"
+            android:layout_marginBottom="8dp"
             android:text="← Kembali"
             android:textColor="@color/laundry_blue"
             app:strokeColor="@color/laundry_blue"
+            app:cornerRadius="16dp"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnShareReceipt"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="📄 Bagikan Struk Digital"
+            android:textColor="@color/text_secondary"
+            app:strokeColor="@color/text_secondary"
             app:cornerRadius="16dp"
             style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
 

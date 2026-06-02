@@ -1,14 +1,16 @@
 package com.example.laundry.data.model
 
-import androidx.room.Entity
-import androidx.room.PrimaryKey
+import android.os.Parcelable
+import com.google.firebase.firestore.DocumentId
+import kotlinx.parcelize.Parcelize
 
-@Entity(tableName = "customers")
+@Parcelize
 data class Customer(
-    @PrimaryKey(autoGenerate = true) val id: Int = 0,
-    val name: String,
-    val phoneNumber: String,
-    val address: String
-) {
+    @DocumentId val id: String = "",
+    val name: String = "",
+    val phoneNumber: String = "",
+    val address: String = "",
+    val imageUrl: String = ""
+) : Parcelable {
     override fun toString(): String = name
 }

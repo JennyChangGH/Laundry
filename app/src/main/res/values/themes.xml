@@ -10,9 +10,8 @@
         <item name="android:statusBarColor">@color/laundry_blue_dark</item>
         <item name="android:windowLightStatusBar">false</item>
 
-        <!-- Solusi Layar Hitam: Background jendela harus cerah -->
+        <!-- Tambahkan Background Statis di awal startup -->
         <item name="android:windowBackground">@color/bg_soft</item>
-        <item name="android:colorBackground">@color/bg_soft</item>
         <item name="colorSurface">@color/white</item>
     </style>
 
@@ -22,7 +21,7 @@
         <item name="android:textColor">@color/white</item>
     </style>
 
-    <style name="CircleAppearance" parent="">
+    <style name="CircleAppearance">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">50%</item>
     </style>
